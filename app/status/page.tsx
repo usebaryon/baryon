@@ -15,8 +15,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/status" },
 };
 
-const WORD: Record<Health, string> = { ok: "Running.", late: "Running late.", down: "Needs a look.", idle: "Not started yet." };
-const PILL: Record<Health, string> = { ok: "Working", late: "Late", down: "Problem", idle: "Not started" };
+const WORD: Record<Health, string> = { ok: "Running.", late: "Running late.", down: "Needs a look.", idle: "Getting ready." };
+const PILL: Record<Health, string> = { ok: "Working", late: "Late", down: "Problem", idle: "Starts at launch" };
 const Q: Record<Health, string> = { ok: "q-g", late: "q-amber", down: "q-r", idle: "q-idle" };
 const hhmm = (t: number) => new Date(t).toISOString().slice(11, 16);
 const stamp = (t: number) => new Date(t).toLocaleString("en-US", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "UTC" });
@@ -48,7 +48,7 @@ export default async function StatusPage() {
               <section className={`status-hero ${Q[s.overall]}`} aria-label="Overall">
                 <span className="status-beacon" aria-hidden="true" />
                 <div className="min-w-0">
-                  <p className="text-[clamp(22px,2.4vw,30px)] font-semibold">{s.overall === "ok" ? "Everything is working." : s.overall === "idle" ? "The desk has not started yet." : s.overall === "late" ? "Working, with something late." : "Something needs a look."}</p>
+                  <p className="text-[clamp(22px,2.4vw,30px)] font-semibold">{s.overall === "ok" ? "Everything is working." : s.overall === "idle" ? "The desk opens at launch." : s.overall === "late" ? "Working, with something late." : "Something needs a look."}</p>
                   <p className="data mt-1.5 text-[12.5px] text-pencil">Checked {hhmm(now)} UTC · reload for a fresh read</p>
                 </div>
                 <dl className="status-next">
