@@ -53,6 +53,11 @@ npm run deploy:contracts -- --yes   # deploys, then reads the factory back
 Environment variables are listed in `.env.example`. None are needed to look around: without them the site reads live
 prices and keeps its data in a local JSON file.
 
+## Deploy
+
+Every push to `main` goes live through Vercel. `vercel.json` schedules the desk every 15 minutes and the Researcher on
+weekdays at 12:30 UTC; both routes answer only to `CRON_SECRET`, so nothing runs until it is set.
+
 ## Tests
 
 ```bash
