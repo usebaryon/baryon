@@ -45,6 +45,9 @@ export function Footer() {
             <Link className={link} href="/app">
               Your vault {arrow}
             </Link>
+            <Link className={link} href="/demo">
+              Practice vault {arrow}
+            </Link>
             <Link className={link} href="/brief">
               Daily brief {arrow}
             </Link>
@@ -73,16 +76,19 @@ export function Footer() {
             </nav>
           ) : null}
           <div className="flex flex-col gap-3 text-[15.5px]">
-            <span className="eyebrow mb-1 !text-mist">Chain</span>
-            <a className={link} href="https://robinhoodchain.blockscout.com" target="_blank" rel="noreferrer">
-              Robinhood Chain explorer {arrow}
-            </a>
-            <Link className={link} href="/demo">
-              Practice vault {arrow}
+            <span className="eyebrow mb-1 !text-mist">More</span>
+            <Link className={link} href="/article">
+              The article {arrow}
+            </Link>
+            <Link className={link} href="/brand">
+              Brand {arrow}
             </Link>
             <Link className={link} href="/status">
               Desk status {arrow}
             </Link>
+            <a className={link} href="https://robinhoodchain.blockscout.com" target="_blank" rel="noreferrer">
+              Robinhood Chain explorer {arrow}
+            </a>
             <span className="data text-[12.5px] text-mist">Chain ID 4663 · prices from Uniswap v3 pools</span>
           </div>
         </div>

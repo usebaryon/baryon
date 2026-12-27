@@ -11,6 +11,7 @@ import { SocialGlyph, SocialIcons } from "./Social";
 import { SOCIALS } from "@/lib/social";
 
 const LINKS: [string, string][] = [
+  ["/demo", "Practice"],
   ["/brief", "Brief"],
   ["/docs", "How it works"],
   ["/token", "$BARYON"],
@@ -142,7 +143,7 @@ export function Nav() {
                       onFocus={(e) => glide(e.currentTarget)}
                       onBlur={() => glide(null)}
                       aria-current={here ? "page" : undefined}
-                      className={`relative px-4 py-2 text-[14.5px] font-medium transition-opacity ${here ? "opacity-100" : "opacity-70 hover:opacity-100"}`}
+                      className={`relative px-2.5 py-2 text-[14.5px] md:px-4 font-medium transition-opacity ${here ? "opacity-100" : "opacity-70 hover:opacity-100"}`}
                     >
                       {label}
                       {here ? <span className="absolute bottom-0.5 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-current" aria-hidden="true" /> : null}
@@ -185,21 +186,21 @@ export function Nav() {
       <div
         ref={menuRef}
         id="mobile-menu"
-        className={`on-dark fixed inset-0 z-40 flex flex-col bg-void/[0.97] px-6 pb-10 pt-28 text-white backdrop-blur-xl transition-[opacity,visibility] duration-500 sm:hidden ${
+        className={`on-dark fixed inset-0 z-40 flex flex-col overflow-y-auto overflow-x-hidden overscroll-contain bg-void/[0.97] px-6 pb-10 pt-28 text-white backdrop-blur-xl transition-[opacity,visibility] duration-500 sm:hidden ${
           open ? "visible opacity-100" : "invisible opacity-0"
         }`}
         aria-hidden={!open}
       >
         <span className="bloom -left-24 top-24 h-72 w-72 bg-l-r opacity-25" aria-hidden="true" />
         <span className="bloom -right-24 bottom-24 h-72 w-72 bg-l-b opacity-25" aria-hidden="true" />
-        <nav aria-label="Menu" className="relative flex flex-col">
+        <nav aria-label="Menu" className="relative flex shrink-0 flex-col">
           {[["/", "Home"], ["/app", "Your vault"], ...LINKS].map(([href, label], i) => (
             <Link
               key={href}
               href={href}
               tabIndex={open ? 0 : -1}
               onClick={() => setOpen(false)}
-              className={`display border-b border-white/10 py-4 text-[40px] transition-[opacity,transform] duration-700 [transition-timing-function:var(--ease-out)] ${
+              className={`display border-b border-white/10 py-[clamp(9px,1.9vh,16px)] text-[clamp(30px,4.9vh,40px)] transition-[opacity,transform] duration-700 [transition-timing-function:var(--ease-out)] ${
                 open ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
               } ${path === href ? "text-white" : "text-white/60"}`}
               style={{ transitionDelay: open ? `${120 + i * 60}ms` : "0ms" }}
@@ -208,7 +209,7 @@ export function Nav() {
             </Link>
           ))}
         </nav>
-        <div className="relative mt-auto flex flex-col gap-4">
+        <div className="relative mt-auto flex shrink-0 flex-col gap-4 pt-6">
           {SOCIALS.length ? (
             <ul className={`grid gap-2 transition-[opacity,transform] duration-700 [transition-timing-function:var(--ease-out)] ${open ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"}`} style={{ transitionDelay: open ? "380ms" : "0ms" }}>
               {SOCIALS.map((s) => (

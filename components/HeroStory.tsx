@@ -188,8 +188,8 @@ export function HeroStory({ agents }: { agents: AgentCard[] }) {
                   <Lbl>Open a vault</Lbl>
                   <Go />
                 </Link>
-                <Link href="/brief" className="btn btn-ghost">
-                  <Lbl>Read today&apos;s brief</Lbl>
+                <Link href="/demo" className="btn btn-ghost">
+                  <Lbl>Try the practice vault</Lbl>
                   <Nudge />
                 </Link>
               </div>

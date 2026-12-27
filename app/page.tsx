@@ -7,9 +7,8 @@ import { Footer, Header } from "@/components/Chrome";
 import { PageTransition } from "@/components/PageTransition";
 import { HeroStory, type AgentCard } from "@/components/HeroStory";
 import { Marquee } from "@/components/Tape";
-import { TIERS } from "@/lib/tiers";
+import { fmtTokens, TIERS } from "@/lib/tiers";
 import { latestBrief } from "@/lib/store";
-import { Medallion } from "@/components/token/Medallion";
 
 async function cachedBrief() {
   "use cache";
@@ -559,15 +558,6 @@ export default async function Home() {
                         <CopyText text={TOKEN_CA} label="Copy" className="btn btn-ghost !h-10 !px-4 !text-[13.5px]" />
                       </div>
                     ) : null}
-                    <ul className="mt-8 flex flex-wrap gap-2">
-                      {TIERS.map((t, i) => (
-                        <li key={t.name} className={`${["q-b", "q-g", "q-r"][i]} flex items-center gap-2 rounded-full bg-white/[0.05] px-3.5 py-2 text-[13px] text-white/85 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.08)]`}>
-                          <i className="dot !h-1.5 !w-1.5" />
-                          <b className="font-semibold">{t.name}</b>
-                          <span className="text-white/55">{t.orders} orders</span>
-                        </li>
-                      ))}
-                    </ul>
                     <div className="mt-9">
                       <Link href="/token" className="btn btn-quark">
                         <Lbl>{TOKEN_CA ? "See $BARYON" : "The token page"}</Lbl>
@@ -575,9 +565,18 @@ export default async function Home() {
                       </Link>
                     </div>
                   </div>
-                  <div className="relative grid place-items-center px-6 pb-14 lg:col-span-5 lg:pb-0">
-                    <Medallion live={Boolean(TOKEN_CA)} size={280} />
-                  </div>
+                  <ul className="relative z-10 grid content-center gap-2.5 px-6 pb-12 sm:px-12 sm:pb-16 lg:col-span-5 lg:py-20 lg:pl-0 lg:pr-16" aria-label="Holder tiers">
+                    {TIERS.map((t, i) => (
+                      <li key={t.name} className={`${["q-b", "q-g", "q-r"][i]} flex items-center gap-4 rounded-2xl bg-white/[0.05] px-5 py-4 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.08)]`}>
+                        <i className="dot" />
+                        <span className="min-w-0 flex-1">
+                          <b className="block text-[16px] font-semibold text-white">{t.name}</b>
+                          <span className="data mt-0.5 block text-[12.5px] text-mist">{t.min ? `${fmtTokens(t.min)}+ $BARYON` : "no token needed"}</span>
+                        </span>
+                        <span className="text-[14px] text-white/75">{t.orders} orders</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               </section>
 
@@ -596,15 +595,15 @@ export default async function Home() {
                       <span className="text-white/45">One vault. Yours.</span>
                     </h2>
                     <p className="lede mt-6 max-w-md text-mist">
-                      The desk starts on the next run after your first order.
+                      The desk starts on the next run after your first order. The practice vault needs no wallet.
                     </p>
                     <div className="mt-9 flex flex-wrap gap-3">
                       <Link href="/app" className="btn btn-quark">
                         <Lbl>Open a vault</Lbl>
                         <Go />
                       </Link>
-                      <Link href="/docs" className="btn btn-ghost">
-                        <Lbl>How it works</Lbl>
+                      <Link href="/demo" className="btn btn-ghost">
+                        <Lbl>Try the practice vault</Lbl>
                         <Nudge />
                       </Link>
                     </div>
