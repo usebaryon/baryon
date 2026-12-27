@@ -60,7 +60,7 @@ export function PageHero({
       <span className="bloom -left-40 -top-40 h-[28rem] w-[28rem] bg-l-r opacity-[0.2]" aria-hidden="true" />
       <span className="bloom -bottom-56 left-1/3 h-[26rem] w-[34rem] bg-l-b opacity-[0.26]" aria-hidden="true" />
       <div className="grain" aria-hidden="true" />
-      <div className="relative mx-auto grid w-full max-w-[1320px] items-center gap-10 px-5 sm:px-8 lg:grid-cols-[minmax(0,1fr)_400px]">
+      <div className={`relative mx-auto grid w-full max-w-[1320px] items-center gap-10 px-5 sm:px-8 ${aside || orbit ? "lg:grid-cols-[minmax(0,1fr)_400px]" : ""}`}>
         <div className="min-w-0">
           <div className="hero-line">
             <p className={`${qc} flex items-center gap-2.5 text-[14px] font-semibold ${q === "w" ? "text-white/80" : "text-[var(--ql)]"}`}>

@@ -7,7 +7,6 @@ import { PageHero, Paper } from "@/components/PageHero";
 import { PageTransition } from "@/components/PageTransition";
 import { Roll } from "@/components/Roll";
 import { SocialCards } from "@/components/Social";
-import { Medallion } from "@/components/token/Medallion";
 import { WalletCheck } from "@/components/token/WalletCheck";
 import { explorer } from "@/lib/chain";
 import { tokenMarket, type TokenMarket } from "@/lib/market";
@@ -36,16 +35,12 @@ export default async function TokenPage() {
             eyebrow="The token"
             q="b"
             title="$BARYON"
+            orbit={false}
             muted={live ? "Held, never staked." : "Launching on Pons."}
             lede={
               live
                 ? "The desk's token on Robinhood Chain. Holding it in the wallet that owns a vault lets the desk do more for that vault. It never touches the vault itself."
                 : "The desk's token on Robinhood Chain. Its contract address appears on this page the moment it is live. This page is the place to check it."
-            }
-            aside={
-              <div className="load-in flex w-full justify-center lg:justify-end" style={{ animationDelay: "320ms" }}>
-                <Medallion live={live} />
-              </div>
             }
           >
             <div className="flex flex-wrap gap-3">
