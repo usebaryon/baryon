@@ -4,10 +4,26 @@
  */
 export const DESK_EVERY_MIN = 15;
 
-/** The next UTC time the desk cron fires after `now`. */
-export function nextDeskRun(now: number) {
+/**
+ * How long after its slot a run may start. Vercel picks a moment inside this window: always 15 minutes
+ * on the Hobby plan, 1 minute by default on Pro.
+ */
+export const DESK_WINDOW_MIN = 15;
+
+/** The latest the next desk run starts: the end of the next slot's window, since this slot's run may be done already. */
+export function deskDueBy(now: number) {
   const step = DESK_EVERY_MIN * 60_000;
-  return Math.floor(now / step) * step + step;
+  return Math.floor(now / step) * step + step + DESK_WINDOW_MIN * 60_000;
+}
+
+/**
+ * The UTC day a scheduled run belongs to. The 23:45 run can start after midnight, so the slot Vercel
+ * names in the request counts, not the clock. Anything missing or far off falls back to the clock.
+ */
+export function runDay(scheduledAt: string | null, now: number) {
+  const t = scheduledAt ? Date.parse(scheduledAt) : NaN;
+  const near = t <= now + 60_000 && now - t < 3_600_000;
+  return new Date(near ? t : now).toISOString().slice(0, 10);
 }
 
 /** The Researcher's cron: weekdays at 12:30 UTC. Keep in step with /api/cron/research in vercel.json. */

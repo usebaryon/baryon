@@ -14,7 +14,7 @@ import { MARKETS } from "@/lib/markets";
 import { toast } from "./tx";
 import { orderResult, type Fill } from "./fills";
 import { checkRule, until, type RuleQuote, type RuleTrigger } from "@/lib/rules";
-import { nextDeskRun } from "@/lib/schedule";
+import { deskDueBy } from "@/lib/schedule";
 import { noteFor, type BriefNote } from "./brief";
 import { averageCost } from "@/lib/cost";
 import { csvCell } from "@/lib/safe";
@@ -481,7 +481,7 @@ function OrderStatus({ o, desk }: { o: Order; desk: DeskState }) {
     const id = window.setInterval(() => setNow(Date.now()), 30_000);
     return () => window.clearInterval(id);
   }, []);
-  const next = `next desk check in ${until(nextDeskRun(now), now)}`;
+  const next = `next desk check, within ${until(deskDueBy(now), now)}`;
   let tone: "ready" | "wait" | "held" = "wait";
   let text: string;
   let progress: number | null = null;

@@ -20,9 +20,9 @@ const PILL: Record<Health, string> = { ok: "Working", late: "Late", down: "Probl
 const Q: Record<Health, string> = { ok: "q-g", late: "q-amber", down: "q-r", idle: "q-idle" };
 const hhmm = (t: number) => new Date(t).toISOString().slice(11, 16);
 const stamp = (t: number) => new Date(t).toLocaleString("en-US", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "UTC" });
-const inMin = (t: number, now: number) => {
+const within = (t: number, now: number) => {
   const m = Math.max(1, Math.round((t - now) / 60_000));
-  return m < 90 ? `in ${m} min` : `in ${Math.round(m / 60)} h`;
+  return `within ${m} min`;
 };
 
 const dayLabel = (day: string) => new Date(`${day}T00:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
@@ -55,13 +55,13 @@ export default async function StatusPage() {
                   <div>
                     <dt className="label">Next desk run</dt>
                     <dd className="data mt-1 text-[15px]">
-                      {hhmm(s.nextDesk)} UTC <span className="text-pencil">{inMin(s.nextDesk, now)}</span>
+                      By {hhmm(s.nextDesk)} UTC <span className="text-pencil">{within(s.nextDesk, now)}</span>
                     </dd>
                   </div>
                   <div>
                     <dt className="label">Next brief</dt>
                     <dd className="data mt-1 text-[15px]">
-                      {stamp(s.nextResearch)} <span className="text-pencil">UTC</span>
+                      After {stamp(s.nextResearch)} <span className="text-pencil">UTC</span>
                     </dd>
                   </div>
                 </dl>

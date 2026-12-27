@@ -19,7 +19,7 @@ const DAY = 86_400_000;
 const iso = (t: number) => new Date(t).toISOString().slice(0, 10);
 
 /** The last `count` UTC days, oldest first. Days before the desk first ran have no share: nothing was due then. */
-export function uptime(rows: RunDay[], now: number, everyMin: number, count = 30): Uptime {
+export function uptime(rows: RunDay[], now: number, everyMin: number, graceMin = everyMin, count = 30): Uptime {
   const byDay = new Map(rows.map((r) => [r.day, r]));
   const since = rows.length ? rows.map((r) => r.first_at).sort()[0] : null;
   const start = since ? Date.parse(since) : Infinity;
@@ -31,9 +31,9 @@ export function uptime(rows: RunDay[], now: number, everyMin: number, count = 30
     const r = byDay.get(iso(from));
     const runs = r?.runs ?? 0;
     const ok = r?.ok ?? 0;
-    // the slots due inside this day, from the first run ever to now; the slot in progress is given its time
+    // the slots due inside this day, from the first run ever to now; a slot is given its grace before it counts
     const a = Math.max(from, Math.floor(start / every) * every);
-    const b = Math.min(from + DAY, now - every);
+    const b = Math.min(from + DAY, now - graceMin * 60_000);
     const due = start === Infinity || a >= from + DAY ? 0 : Math.max(0, Math.ceil((b - a) / every));
     const expected = Math.max(due, runs);
     days.push({ day: iso(from), expected, runs, ok, filled: r?.filled ?? 0, share: expected ? ok / expected : null });

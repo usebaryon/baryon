@@ -5,7 +5,7 @@ import { publicClient } from "./chain";
 import { hasClaude } from "./claude";
 import { MARKETS } from "./markets";
 import { getQuotes } from "./prices";
-import { DESK_EVERY_MIN, nextDeskRun, nextResearchRun } from "./schedule";
+import { DESK_EVERY_MIN, DESK_WINDOW_MIN, deskDueBy, nextResearchRun } from "./schedule";
 import { latestBrief, listRunDays, listRuns, type Run } from "./store";
 import { uptime, type Uptime } from "./uptime";
 
@@ -62,7 +62,8 @@ export async function deskStatus(): Promise<DeskStatus> {
 
   // the desk cron
   const last = desk[0];
-  const lateAfter = DESK_EVERY_MIN * 2 * 60_000 + 5 * 60_000;
+  // two runs can sit a slot and a window apart; past that, plus the length of a run, one is late
+  const lateAfter = (DESK_EVERY_MIN + DESK_WINDOW_MIN + 5) * 60_000;
   if (!last) parts.push({ name: "Desk runs", health: "idle", line: "No run recorded yet.", detail: `It runs every ${DESK_EVERY_MIN} minutes once switched on.` });
   else if (!last.ok) parts.push({ name: "Desk runs", health: "down", line: `The last run failed ${ago(Date.parse(last.at), now)}.`, detail: String(last.report.error ?? "") || undefined });
   else if (now - Date.parse(last.at) > lateAfter) parts.push({ name: "Desk runs", health: "late", line: `Last run ${ago(Date.parse(last.at), now)}, later than its ${DESK_EVERY_MIN}-minute rhythm.` });
@@ -103,12 +104,12 @@ export async function deskStatus(): Promise<DeskStatus> {
     parts,
     desk,
     research,
-    nextDesk: nextDeskRun(now),
+    nextDesk: deskDueBy(now),
     nextResearch: nextResearchRun(now),
     executor: account ? { address: account.address, eth } : null,
     block,
     pools: { answered, total: MARKETS.length },
     brief: brief?.id ?? null,
-    uptime: uptime(days, now, DESK_EVERY_MIN),
+    uptime: uptime(days, now, DESK_EVERY_MIN, DESK_WINDOW_MIN + 5),
   };
 }

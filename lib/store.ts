@@ -557,8 +557,8 @@ export async function setListed(vault: string, on: boolean) {
 
 // ------------------------------------------------------------------ cron runs
 
-export async function addRun(r: Run) {
-  const day = r.at.slice(0, 10);
+/** Records a run. `day` is the UTC day it counts toward, when that is not the day it started. */
+export async function addRun(r: Run, day = r.at.slice(0, 10)) {
   const id = `${r.kind}:${day}`;
   const add = (d: RunDay | undefined): RunDay => ({
     id,

@@ -1,14 +1,17 @@
 {
-  "crons": [
-    {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "schedules": {
+    "research": {
+      "schedule": "30 12 * * 1-5",
       "path": "/api/cron/research",
-      "schedule": "30 12 * * 1-5"
+      "requestMethod": "GET"
     },
-    {
+    "desk": {
+      "schedule": "*/15 * * * *",
       "path": "/api/cron/desk",
-      "schedule": "*/15 * * * *"
+      "requestMethod": "GET"
     }
-  ],
+  },
   "functions": {
     "app/api/live/route.ts": {
       "supportsCancellation": true

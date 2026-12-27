@@ -21,7 +21,7 @@ import { LIST_DETAIL } from "@/lib/message";
 import { Allocation, Amount, Meter, Range, Segmented, Toggle } from "./ui";
 import { Toasts, TxButton, TxError, useTx } from "./tx";
 import { costBasis, gain, signed, useFills, type Basis } from "./fills";
-import { nextDeskRun } from "@/lib/schedule";
+import { deskDueBy } from "@/lib/schedule";
 import { nextUtcMidnight, until } from "@/lib/rules";
 import { ValueChart } from "./ValueChart";
 import { STANCE_TONE, useTodayNotes, type BriefNote } from "./brief";
@@ -707,11 +707,11 @@ function DeskClock() {
     const id = window.setInterval(() => setNow(Date.now()), 15_000);
     return () => window.clearInterval(id);
   }, []);
-  const min = Math.ceil((nextDeskRun(now) - now) / 60_000);
+  const min = Math.ceil((deskDueBy(now) - now) / 60_000);
   return (
     <p className="data mt-3 flex items-center gap-2 text-[12.5px] text-mist">
       <span className="desk-pulse" aria-hidden="true" />
-      Next desk check {min <= 1 ? "in under a minute" : `in ${min} min`}
+      Next desk check within {min} min
     </p>
   );
 }
