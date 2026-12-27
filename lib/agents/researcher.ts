@@ -37,8 +37,17 @@ function table(quotes: Quote[]) {
     .join("\n");
 }
 
-/** Searches the news, then writes and stores today's brief. Returns it. */
-export async function runResearcher(): Promise<Brief> {
+/** What one brief used, kept in the run log so its cost can be followed. */
+export type BriefUsage = { tokens_in: number; tokens_out: number; searches: number };
+
+/** Searches the news, then writes and stores today's brief. Returns it with what it used. */
+export async function runResearcher(): Promise<{ brief: Brief; usage: BriefUsage }> {
+  const usage: BriefUsage = { tokens_in: 0, tokens_out: 0, searches: 0 };
+  const count = (u: Anthropic.Beta.BetaUsage) => {
+    usage.tokens_in += u.input_tokens + (u.cache_creation_input_tokens ?? 0) + (u.cache_read_input_tokens ?? 0);
+    usage.tokens_out += u.output_tokens;
+    usage.searches += u.server_tool_use?.web_search_requests ?? 0;
+  };
   const quotes = await getQuotes();
   const today = new Date().toISOString().slice(0, 10);
   const c = claude();
@@ -61,6 +70,7 @@ export async function runResearcher(): Promise<Brief> {
     messages,
     ...FALLBACK,
   });
+  count(res.usage);
   for (let i = 0; i < 5 && res.stop_reason === "pause_turn"; i++) {
     container = res.container?.id ?? container;
     messages.push({ role: "assistant", content: res.content });
@@ -74,6 +84,7 @@ export async function runResearcher(): Promise<Brief> {
       ...(container ? { container } : {}),
       ...FALLBACK,
     });
+    count(res.usage);
   }
   if (res.stop_reason === "refusal") throw new AgentRefused("Researcher declined the news search.");
 
@@ -101,6 +112,7 @@ export async function runResearcher(): Promise<Brief> {
     ],
     ...FALLBACK,
   });
+  count(parsed.usage);
   if (parsed.stop_reason === "refusal" || !parsed.parsed_output) {
     throw new AgentRefused("Researcher could not write today's brief.");
   }
@@ -117,5 +129,5 @@ export async function runResearcher(): Promise<Brief> {
   await saveBrief(brief);
   await broadcastBrief(brief);
   await addCouncil({ vault: null, agent: "researcher", kind: "note", text: `Brief for ${today}: ${brief.headline}`, tx: null });
-  return brief;
+  return { brief, usage };
 }

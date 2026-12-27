@@ -17,8 +17,8 @@ export async function GET(req: Request) {
     return Response.json({ skipped: "no model key" });
   }
   try {
-    const brief = await runResearcher();
-    await record(true, { brief: brief.id, notes: brief.notes.length });
+    const { brief, usage } = await runResearcher();
+    await record(true, { brief: brief.id, notes: brief.notes.length, ...usage });
     return Response.json({ brief: brief.id, headline: brief.headline });
   } catch (e) {
     console.error("research run:", e);
