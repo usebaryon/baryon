@@ -1,0 +1,17 @@
+{
+  "crons": [
+    {
+      "path": "/api/cron/research",
+      "schedule": "30 12 * * 1-5"
+    },
+    {
+      "path": "/api/cron/desk",
+      "schedule": "*/15 * * * *"
+    }
+  ],
+  "functions": {
+    "app/api/live/route.ts": {
+      "supportsCancellation": true
+    }
+  }
+}
