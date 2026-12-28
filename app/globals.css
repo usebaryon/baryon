@@ -359,6 +359,10 @@ html:has(.landing, .page) {
     calc(cos(var(--spin) + 240deg) * 8px) calc(sin(var(--spin) + 240deg) * 10px) 30px -8px rgb(77 120 255 / 0.7);
   animation: quark-spin 6s linear infinite;
 }
+/* no arrow chip inside: the label sits in the middle */
+.btn-quark:not(:has(.go)) {
+  padding: 0 24px;
+}
 .btn-quark::before {
   background: radial-gradient(90px circle at var(--mx) var(--my), rgb(255 61 108 / 0.13), rgb(77 120 255 / 0.1) 45%, transparent 72%);
 }
