@@ -20,6 +20,9 @@ const nextConfig: NextConfig = {
     // the worker file itself is always checked for a new version
     { source: "/sw.js", headers: [{ key: "Cache-Control", value: "no-cache" }] },
   ],
+  // The first address sends people to the real one. Its /api stays put: the Telegram webhook and the
+  // scheduled runs call it and do not follow redirects.
+  redirects: async () => [{ source: "/:path((?!api/).*)", has: [{ type: "host", value: "baryon-opal.vercel.app" }], destination: "https://usebaryon.com/:path", permanent: true }],
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
