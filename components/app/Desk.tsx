@@ -2,20 +2,19 @@
 
 import { Suspense, useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 import { erc20Abi, formatUnits, isAddressEqual, parseUnits, zeroAddress, type Address } from "viem";
-import { useConnect, useConnection, useConnectors, useDisconnect, useSwitchChain } from "wagmi";
+import { useConnection, useDisconnect, useSwitchChain } from "wagmi";
 import { factoryAbi, vaultAbi } from "@/lib/abi";
 import { explorer, FACTORY, publicClient, robinhood, USDG, USDG_DECIMALS } from "@/lib/chain";
 import { MARKETS, type Market } from "@/lib/markets";
 import { useQuotes } from "@/components/quotes";
 import { fmtTotal, fmtUsd, LiveDot, Price, Tape } from "@/components/Tape";
 import { Baryon3D } from "@/components/Baryon3D";
-import { Go, Lbl } from "@/components/Btn";
+import { Lbl } from "@/components/Btn";
 import { Roll } from "@/components/Roll";
 import { Paper } from "@/components/PageHero";
 import { Alerts } from "./Alerts";
 import { Chat } from "./Chat";
-import { REOWN_ID } from "./Providers";
-import { ReownConnect } from "./ReownConnect";
+import { ConnectWallet } from "./ConnectWallet";
 import { DeskLog, Orders, TelegramLink, useSigner } from "./Orders";
 import { LIST_DETAIL } from "@/lib/message";
 import { Allocation, Amount, Meter, Range, Segmented, Toggle } from "./ui";
@@ -105,14 +104,8 @@ async function readVaultView(address: Address): Promise<VaultView> {
 
 export function Desk({ footer }: { footer?: ReactNode }) {
   const { address, isConnected, chainId } = useConnection();
-  const connectors = useConnectors();
-  const connect = useConnect();
   const disconnect = useDisconnect();
   const switchChain = useSwitchChain();
-  const [picked, setPicked] = useState<string | null>(null);
-  // When wallets announce themselves, the generic "injected" entry is a duplicate.
-  const announced = connectors.some((c) => c.type === "injected" && c.id !== "injected");
-  const wallets = connectors.filter((c) => !(announced && c.id === "injected"));
   const [vaultState, setVaultState] = useState<{
     owner: string;
     list: Address[];
@@ -172,23 +165,7 @@ export function Desk({ footer }: { footer?: ReactNode }) {
                 It signs your orders and is the only address that can withdraw.
               </p>
               <div className="load-in mt-9 flex flex-wrap gap-3" style={{ animationDelay: "480ms" }}>
-                {REOWN_ID ? <ReownConnect /> : null}
-                {REOWN_ID ? null : wallets.map((c, i) => (
-                  <button
-                    key={c.uid}
-                    className={`btn ${i === 0 ? "btn-quark" : "btn-ghost"} gap-2`}
-                    onClick={() => {
-                      setPicked(c.uid);
-                      connect.mutate({ connector: c });
-                    }}
-                    disabled={connect.isPending}
-                  >
-                    {/* eslint-disable-next-line @next/next/no-img-element -- wallet icons are data URIs */}
-                    {c.icon ? <img src={c.icon} alt="" width={18} height={18} className="rounded-[4px]" /> : null}
-                    <Lbl>{connect.isPending && picked === c.uid ? "Check your wallet" : c.id === "injected" ? "Connect wallet" : c.id === "walletConnect" ? "WalletConnect" : c.name}</Lbl>
-                    {i === 0 ? <Go /> : null}
-                  </button>
-                ))}
+                <ConnectWallet />
               </div>
               <p className="load-in mt-6 text-[14px] text-mist" style={{ animationDelay: "560ms" }}>
                 No wallet yet?{" "}
@@ -197,11 +174,6 @@ export function Desk({ footer }: { footer?: ReactNode }) {
                 </a>
                 .
               </p>
-              {connect.error ? (
-                <p className="mt-4 text-[14px] text-l-r">
-                  {/provider not found/i.test(connect.error.message) ? "No browser wallet found. Install Rabby or MetaMask, then reload this page." : connect.error.message.split("\n")[0]}
-                </p>
-              ) : null}
             </div>
             {/* the baryon sits in the chamber itself: no frame, its edges fall off into the dark */}
             <div
